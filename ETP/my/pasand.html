@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>For Someone Special</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      animation: float 3s ease-in-out infinite;
+      max-width: 420px;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    .heart {
+      font-size: 40px;
+      animation: beat 1s infinite;
+      margin: 10px 0;
+    }
+
+    p {
+      font-size: 18px;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .shayari {
+      margin-top: 15px;
+      font-style: italic;
+      color: #444;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #e63e5c;
+    }
+
+    @keyframes beat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hello 😊</h1>
+    <div class="heart">❤️</div>
+
+    <p>
+        <h5 style="color: chartreuse;">I love you too kareja</h5>
+      You are very special, <br>
+      your smile brings positivity, <br>
+      and your presence makes the day brighter.
+    </p>
+
+    <div class="shayari" id="shayari">
+      "Muskuraahat se din roshan ho jaata hai,  
+      achhe jazbaaton se har pal khaas ho jaata hai."
+    </div>
+
+    <button onclick="changeShayari()">Click for more</button>
+  </div>
+
+  <script>
+    const shayariList = [
+      "Muskuraahat se din roshan ho jaata hai, achhe jazbaaton se har pal khaas ho jaata hai.",
+      "Achi baatein dil ko sukoon deti hain, aur sukoon se rishte gehre ho jaate hain.",
+      "Izat aur sammaan se hi khoobsurat ehsaas bante hain, yahi asal khushi ke raaste hote hain.",
+      "Saath ho ya doori, achi soch se rishta mazboot rehta hai."
+    ];
+
+    let index = 0;
+    function changeShayari() {
+      index = (index + 1) % shayariList.length;
+      document.getElementById("shayari").innerText = `"${shayariList[index]}"`;
+    }
+  </script>
+</body>
+</html>
+</body>
+</html>

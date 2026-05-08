@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supercar Full Project</title>
+
+<!-- Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#fff;transition:.3s}
+body.light{background:#fff;color:#000}
+
+header{text-align:center;padding:15px;font-size:26px}
+nav{display:flex;justify-content:center;gap:15px;background:#111;padding:10px}
+nav a{color:white;text-decoration:none}
+
+.toggle{position:fixed;top:10px;right:10px;padding:8px;background:red;color:#fff;border:none}
+
+.hero{height:80vh;position:relative}
+.hero video{width:100%;height:100%;object-fit:cover}
+.hero h1{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.5);padding:20px}
+
+#canvas3d{height:400px}
+
+.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;padding:20px}
+.card{background:#111;padding:10px;border-radius:10px;opacity:0;transform:translateY(50px)}
+.card img{width:100%}
+
+.login-box{max-width:300px;margin:20px auto}
+.login-box input{width:100%;padding:10px;margin:10px 0}
+.login-box button{width:100%;padding:10px;background:red;color:#fff;border:none}
+
+</style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleTheme()">Theme</button>
+
+<header>SUPER CAR FULL PROJECT 🚗</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#cars">Cars</a>
+<a href="#login">Login</a>
+</nav>
+
+<!-- HERO VIDEO -->
+<section class="hero">
+<video autoplay muted loop>
+<source src="https://www.w3schools.com/howto/rain.mp4">
+</video>
+<h1>Supercar Experience</h1>
+</section>
+
+<!-- 3D MODEL -->
+<section id="canvas3d"></section>
+
+<!-- CARS -->
+<section class="cars" id="cars">
+<div class="card"><img src="https://images.unsplash.com/photo-1549924231-f129b911e442"><h3>Bugatti</h3></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c"><h3>Lamborghini</h3></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a"><h3>Ferrari</h3></div>
+</section>
+
+<!-- LOGIN -->
+<div class="login-box" id="login">
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+<button onclick="getProfile()">Profile</button>
+</div>
+
+<script>
+// THEME
+function toggleTheme(){document.body.classList.toggle("light")}
+
+// ANIMATION
+gsap.to(".card",{opacity:1,y:0,stagger:.2,duration:1})
+
+// BACKEND URL
+const API="http://localhost:3000/api";
+
+// REGISTER
+async function register(){
+let res=await fetch(API+"/register",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({username:user.value,password:pass.value})
+});
+alert(await res.text());
+}
+
+// LOGIN
+async function login(){
+let res=await fetch(API+"/login",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({username:user.value,password:pass.value})
+});
+let data=await res.json();
+localStorage.setItem("token",data.token);
+alert("Login Success");
+}
+
+// PROFILE
+async function getProfile(){
+let token=localStorage.getItem("token");
+let res=await fetch("http://localhost:3000/profile",{
+headers:{"Authorization":token}
+});
+let data=await res.json();
+alert(JSON.stringify(data));
+}
+
+// THREE.JS SETUP
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(75,window.innerWidth/400,0.1,1000);
+const renderer=new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth,400);
+document.getElementById("canvas3d").appendChild(renderer.domElement);
+
+const light=new THREE.AmbientLight(0xffffff);
+scene.add(light);
+
+const loader=new THREE.GLTFLoader();
+loader.load('car.glb',function(gltf){
+let car=gltf.scene;
+car.scale.set(1.5,1.5,1.5);
+scene.add(car);
+},undefined,function(e){console.log(e)});
+
+camera.position.z=5;
+
+function animate(){
+requestAnimationFrame(animate);
+renderer.render(scene,camera);
+}
+animate();
+
+// SMOOTH SCROLL
+document.querySelectorAll('a').forEach(a=>{
+a.addEventListener('click',e=>{
+e.preventDefault();
+document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+});
+});
+</script>
+
+</body>
+</html>
+</body>
+</html>

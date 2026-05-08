@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+           #div1{
+            border: 1px solid black;
+            padding: 20;
+            width: 300;
+            margin: 10% auto;
+            height: 100px;
+           }
+          input {
+            width: 100%;
+            margin-bottom: 10px;
+           }
+    </style>
+</head>
+<body>
+     <!-- <h1 id="heading"> we are learing js</h1>
+     <div id="div1"></div> -->
+    <!-- <h1>my name sanjay kumar</h1> -->
+<!--     
+    //   let resp=  confirm("we are study")
+    // if(resp){
+    //     console.log(yes);
+    // }else{
+    //     console.log(no)
+    // } -->
+<!--       
+    // let name=prompt("what is your name :");
+    // let age=prompt("how old are you :");
+    // console.log("hello baby")
+//     let idcard = {
+//     name:"sanjay kumar",
+//     vid:12509804,
+//     batch:2025,
+// }
+// console.log(idcard.name);
+    function greet(){
+     alert('helo sanjay!!');
+    // } -->
+    <!-- // setTimeout(greet,3000)
+    //  -->
+
+    <!-- <div id="div1">
+        <h1 id="head1"> this is a heading</h1>
+        <p id="para1">this is my paragrap</p>
+        <input type="text" id="myInput"onkeydown="keyHandler(event)">
+        <p id="p2"></p>
+    </div> -->
+    <!-- <div id="box"></div> -->
+     
+<div id="div1">
+    <h1>form validate</h1>
+<form action="">
+    <label for="myName">name</label>
+    <input type="text" id="myName" placeholder="Your name">
+    <label for="age">Age</label>
+    <input type="number" id="age">
+    <button id="">submit</button>
+</form>
+</div>
+
+
+    <script>
+       let formVar= document.getElementById("myform");
+
+       function validate(){
+         let inputName=document.getElementById("myName").value;
+         alert("Name can't be empty")
+         return;
+       }
+       if (age<16 ||age>50){
+          alert("Age should be in range 16 to 50");
+          return
+       }
+       alert("Form submited")
+       
+
+    {
+
+    }
+         formVar.addEventListener('submit',validate);
+
+
+
+
+        // document.querySelector("#head1").style.backgroundColor="red";
+        // function keyHandler(event){
+        //     let myRef=document.querySelector("#myInput");
+        //     const targetPara=document.getElementById("p2");
+        //     targetPara.innertext="you pressed a key: "+ event.key;
+
+        // }
+
+        // let box=document.getElementById("box");
+        // let x =0,y=0;
+        // document.addEventListener("keydown",function(e){
+        //     if (e.key==="ArrowRight")x+=10;
+        //     if (e.key==="ArrowLeft")x-=10;
+        //     if (e.key==="ArrowDown")y-=10;
+        //     if (e.key==="ArrowUp")y-=10;
+        //     box.style.transform='translate(${x}px,${y}px)';
+        // })
+
+
+
+
+    </script>
+</body>
+</html>

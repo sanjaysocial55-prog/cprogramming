@@ -1,0 +1,19 @@
+h1{
+    color:green;
+}
+p{
+    color: blue;
+}
+button{
+    color: aqua;
+}
+body{
+    background-image: url(https://thumbs.dreamstime.com/b/hindu-mythology-lord-krishna-called-child-name-bal-krishana-lord-krishna-one-most-beloved-revered-deities-393432906.jpg);
+}
+button{
+    background-color: black;
+}
+body{
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
